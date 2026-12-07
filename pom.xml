@@ -48,7 +48,7 @@
 		<assertj.version>3.27.7</assertj.version>
 		<rest-assured.version>6.3.0</rest-assured.version>
 		<commons-codec.version>1.23.0</commons-codec.version>
-		<awaitility.version>4.3.0</awaitility.version>
+		<awaitility.version>4.4.0</awaitility.version>
 		<selenium.version>4.54.0</selenium.version>
 		<logback.version>1.6.8</logback.version>
 		<lombok.version>1.18.48</lombok.version>
