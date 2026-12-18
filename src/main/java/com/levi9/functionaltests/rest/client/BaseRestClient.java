@@ -20,6 +20,7 @@ import java.io.PrintStream;
 import java.math.BigInteger;
 import java.net.URI;
 import java.text.SimpleDateFormat;
+import java.time.Duration;
 import java.util.Map;
 
 import io.restassured.builder.RequestSpecBuilder;
@@ -105,16 +106,18 @@ public abstract class BaseRestClient {
 	}
 
 	private void configSetup() {
+		HttpClientConfig httpClientConfig = HttpClientConfig.httpClientConfig()
+			.connectTimeout(Duration.ofMillis(HTTP_CONNECTION_TIMEOUT))
+			.readTimeout(Duration.ofMillis(HTTP_SOCKET_TIMEOUT))
+			.connectionRequestTimeout(Duration.ofMillis(HTTP_CONNECTION_MANAGER_TIMEOUT));
+
 		getDefaultRequestSpecBuilder().setConfig(
 			RestAssuredConfig.config().logConfig(logConfig().enablePrettyPrinting(true))
 				.encoderConfig(encoderConfig().defaultContentCharset("UTF-8"))
 				.decoderConfig(decoderConfig().defaultContentCharset("UTF-8"))
 				.objectMapperConfig(getObjectMapperConfig())
 				.redirect(redirectConfig().followRedirects(false))
-				.httpClient(HttpClientConfig.httpClientConfig()
-					.setParam("http.connection.timeout", HTTP_CONNECTION_TIMEOUT)
-					.setParam("http.socket.timeout", HTTP_SOCKET_TIMEOUT)
-					.setParam("http.connection-manager.timeout", HTTP_CONNECTION_MANAGER_TIMEOUT)));
+				.httpClient(httpClientConfig));
 	}
 
 	/**
