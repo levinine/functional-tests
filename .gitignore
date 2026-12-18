@@ -39,3 +39,6 @@ env.properties
 
 # OS
 .DS_Store
+
+#VSCODE CONFIG
+.history
