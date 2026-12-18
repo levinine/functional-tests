@@ -70,7 +70,6 @@
 		<!-- Maven Plugins Versions -->
 		<maven.compiler.version>3.16.0</maven.compiler.version>
 		<maven.failsafe.plugin.version>3.6.1</maven.failsafe.plugin.version>
-		<maven.surefire-junit4.plugin.version>3.5.6</maven.surefire-junit4.plugin.version>
 		<cucable.version>1.16.1</cucable.version>
 		<maven-cucumber-reporting.version>5.8.2</maven-cucumber-reporting.version>
 		<maven.build.helper.plugin.version>3.9.0</maven.build.helper.plugin.version>
@@ -404,16 +403,6 @@
 				<groupId>org.apache.maven.plugins</groupId>
 				<artifactId>maven-failsafe-plugin</artifactId>
 				<version>${maven.failsafe.plugin.version}</version>
-				<!-- Using surefire-junit4 provider as it executes individual test class and consequently re-runs failed tests. -->
-				<!-- The provider surefire-junit47 executes all test classes and re-runs failed tests afterward.  -->
-				<!-- With surefire-junit47 it happened that not all tests are executed after re-run occurred, or their reports were cleared.-->
-				<dependencies>
-					<dependency>
-						<groupId>org.apache.maven.surefire</groupId>
-						<artifactId>surefire-junit4</artifactId>
-						<version>${maven.surefire-junit4.plugin.version}</version>
-					</dependency>
-				</dependencies>
 				<executions>
 					<execution>
 						<id>Run parallel tests</id>

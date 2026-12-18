@@ -17,8 +17,7 @@ import io.cucumber.junit.CucumberOptions;
 		"html:target/cucumber/html/dry-run.html",
 		"json:target/cucumber/json/dry-run.json",
 		"usage:target/cucumber/usage/dry-run.jsonx",
-		"junit:target/cucumber/junit/dry-run.xml",
-		"io.qameta.allure.cucumber7jvm.AllureCucumber7Jvm" },
+		"junit:target/cucumber/junit/dry-run.xml" },
 	glue = { "com.levi9.functionaltests" },
 	monochrome = true,
 	dryRun = true)
