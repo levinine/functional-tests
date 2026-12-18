@@ -34,6 +34,9 @@
 		<!--suppress UnresolvedMavenProperty -->
 		<tags>(@sanity) and (not @skip and not @bug)</tags>
 
+		<!-- Skip tests and integration tests -->
+		<skipTests>false</skipTests>
+
 		<!-- Skip Generation of Clucumber Report -->
 		<skipReports>false</skipReports>
 
@@ -58,6 +61,7 @@
 		<apache.commons-lang3.version>3.22.0</apache.commons-lang3.version>
 		<apache.commons-email.version>1.6.0</apache.commons-email.version>
 		<apache.commons-io.version>2.22.0</apache.commons-io.version>
+		<apache.httpcore.version>4.4.16</apache.httpcore.version>
 		<apache.pdfbox.version>3.0.8</apache.pdfbox.version>
 		<jackson.version>2.23.0</jackson.version>
 		<allure.version>3.1.1</allure.version>
@@ -249,6 +253,12 @@
 		</dependency>
 
 		<dependency>
+			<groupId>org.apache.httpcomponents</groupId>
+			<artifactId>httpcore</artifactId>
+			<version>${apache.httpcore.version}</version>
+		</dependency>
+
+		<dependency>
 			<groupId>org.apache.pdfbox</groupId>
 			<artifactId>pdfbox</artifactId>
 			<version>${apache.pdfbox.version}</version>
@@ -423,6 +433,7 @@
 					<testFailureIgnore>true</testFailureIgnore>
 					<!-- If there are no tests executed do not fail build -->
 					<failIfNoSpecifiedTests>false</failIfNoSpecifiedTests>
+					<skipITs>${skipTests}</skipITs>
 					<!-- Use existing processes or create new ones -->
 					<reuseForks>true</reuseForks>
 					<argLine>-Dfile.encoding=UTF-8</argLine>
