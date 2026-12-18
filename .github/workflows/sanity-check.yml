@@ -18,6 +18,9 @@ on:
       - synchronize
       - labeled
 
+permissions:
+  contents: read
+
 jobs:
   install:
     name: Install
