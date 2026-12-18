@@ -11,7 +11,8 @@ import io.cucumber.junit.CucumberOptions;
 	features = { "target/cucumber/cucable-generated/features/[CUCABLE:FEATURE].feature" },
 	plugin = { "pretty",
 		"json:target/cucumber/json/[CUCABLE:RUNNER].json",
-		"junit:target/cucumber/junit/[CUCABLE:RUNNER].xml" }
+		"junit:target/cucumber/junit/[CUCABLE:RUNNER].xml",
+		"io.qameta.allure.cucumber8jvm.AllureCucumber8Jvm" }
 )
 public class [CUCABLE:RUNNER] {
 

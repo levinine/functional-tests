@@ -266,7 +266,7 @@
 		<!-- Allure -->
 		<dependency>
 			<groupId>io.qameta.allure</groupId>
-			<artifactId>allure-cucumber7-jvm</artifactId>
+			<artifactId>allure-cucumber8-jvm</artifactId>
 			<scope>test</scope>
 			<exclusions>
 				<exclusion>
