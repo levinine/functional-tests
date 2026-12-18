@@ -29,7 +29,7 @@ public class OrderDSO {
 	private Integer quantity;
 	@JsonDeserialize(using = LocalDateTimeDeserializer.class)
 	@JsonSerialize(using = LocalDateTimeSerializer.class)
-	@JsonFormat(shape = JsonFormat.Shape.STRING, pattern = "yyyy-MM-dd'T'HH:mm:ss.SSS[ZZZ]")
+	@JsonFormat(shape = JsonFormat.Shape.STRING, pattern = "yyyy-MM-dd'T'HH:mm:ss.SSS[XXX][XX]")
 	private LocalDateTime shipDate;
 	private String status;
 	private Boolean complete;

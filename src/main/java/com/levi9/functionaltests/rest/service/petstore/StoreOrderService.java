@@ -49,7 +49,7 @@ public class StoreOrderService {
 	public void placeAnOrderForPet(final PetEntity pet, final int quantity, final LocalDateTime shipDate, final OrderStatus status) {
 
 		final OrderDSO body = OrderDSO.builder()
-			.id(ThreadLocalRandom.current().nextInt(10))
+			.id(ThreadLocalRandom.current().nextInt(1, 11))
 			.petId(pet.getId())
 			.quantity(quantity)
 			.shipDate(shipDate)
